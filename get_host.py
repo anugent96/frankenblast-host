@@ -275,10 +275,12 @@ def run_prost(transient, output_dir, save=False):
         priors=priors,
         likes=likes,
         cosmo=cosmo,
-        catalogs={'panstarrs': 'dr2',
-                  'glade': 'latest',
-                  'decals': 'dr10',               
-                 } 
+        # (name, release) tuples: Prost ignores the release if this is passed as a dict
+        catalogs=[
+                  ('panstarrs', 'dr2'),
+                  ('glade', 'latest'),
+                  ('decals', 'dr11'),
+                 ]
     )
 
     
